@@ -11,5 +11,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "KeyMapper"
+rootProject.name = "youssouf"
 include(":app")
