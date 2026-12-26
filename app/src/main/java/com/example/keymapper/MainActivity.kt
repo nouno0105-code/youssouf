@@ -17,8 +17,8 @@ import android.widget.Toast
 import rikka.shizuku.Shizuku
 
 class MainActivity : Activity() {
-    private var x = 0
-    private var y = 0
+    private var fireX = 0
+    private var fireY = 0
 
     private val args by lazy {
         Shizuku.UserServiceArgs(
@@ -28,7 +28,7 @@ class MainActivity : Activity() {
 
     private val conn = object : ServiceConnection {
         override fun onServiceConnected(name: ComponentName?, binder: IBinder?) {
-            IFireService.Stub.asInterface(binder).start(x, y)
+            IFireService.Stub.asInterface(binder).start(fireX, fireY)
             toast("يعمل")
         }
 
@@ -50,9 +50,9 @@ class MainActivity : Activity() {
         val start = Button(this).apply {
             text = "تشغيل"
             setOnClickListener {
-                x = xBox.text.toString().toIntOrNull() ?: 0
-                y = yBox.text.toString().toIntOrNull() ?: 0
-                prefs.edit().putInt("x", x).putInt("y", y).apply()
+                fireX = xBox.text.toString().toIntOrNull() ?: 0
+                fireY = yBox.text.toString().toIntOrNull() ?: 0
+                prefs.edit().putInt("x", fireX).putInt("y", fireY).apply()
                 when {
                     !Shizuku.pingBinder() -> toast("Shizuku لا يعمل")
                     Shizuku.checkSelfPermission() != PackageManager.PERMISSION_GRANTED ->
